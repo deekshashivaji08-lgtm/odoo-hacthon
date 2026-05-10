@@ -1,0 +1,209 @@
+import java.util.*;
+
+class Activity {
+    String activityName;
+    int cost;
+
+    Activity(String activityName, int cost) {
+        this.activityName = activityName;
+        this.cost = cost;
+    }
+
+    void displayActivity() {
+        System.out.println("   Activity: " + activityName + " | Cost: ₹" + cost);
+    }
+}
+
+class Stop {
+    String cityName;
+    int days;
+    String hotelName;
+
+    ArrayList<Activity> activities = new ArrayList<>();
+
+    Stop(String cityName, int days, String hotelName) {
+        this.cityName = cityName;
+        this.days = days;
+        this.hotelName = hotelName;
+    }
+
+    void addActivity(Activity activity) {
+        activities.add(activity);
+    }
+
+    void displayStop() {
+        System.out.println("----------------------------------");
+        System.out.println("City: " + cityName);
+        System.out.println("Stay Days: " + days);
+        System.out.println("Hotel: " + hotelName);
+
+        System.out.println("Activities:");
+
+        for(Activity a : activities) {
+            a.displayActivity();
+        }
+    }
+}
+
+class Trip {
+
+    String tripName;
+    String startDate;
+    String endDate;
+
+    LinkedList<Stop> stops = new LinkedList<>();
+
+    ArrayList<String> packingItems = new ArrayList<>();
+
+    ArrayList<String> notes = new ArrayList<>();
+
+    HashMap<String, Integer> budget = new HashMap<>();
+
+    Trip(String tripName, String startDate, String endDate) {
+        this.tripName = tripName;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
+    void addStop(Stop stop) {
+        stops.add(stop);
+    }
+
+    void addPackingItem(String item) {
+        packingItems.add(item);
+    }
+
+    void addNote(String note) {
+        notes.add(note);
+    }
+
+    void addBudget(String category, int amount) {
+        budget.put(category, amount);
+    }
+
+    int calculateTotalBudget() {
+
+        int total = 0;
+
+        for(int amount : budget.values()) {
+            total += amount;
+        }
+
+        return total;
+    }
+
+    void displayTrip() {
+
+        System.out.println("\n==================================");
+        System.out.println("        TRAVELOOP APP");
+        System.out.println("==================================");
+
+        System.out.println("Trip Name: " + tripName);
+        System.out.println("Travel Dates: " + startDate + " to " + endDate);
+
+        System.out.println("\n========== ITINERARY ==========");
+
+        for(Stop stop : stops) {
+            stop.displayStop();
+        }
+
+        System.out.println("\n========== BUDGET ==========");
+
+        for(String key : budget.keySet()) {
+            System.out.println(key + ": ₹" + budget.get(key));
+        }
+
+        System.out.println("Total Budget: ₹" + calculateTotalBudget());
+
+        System.out.println("\n========== PACKING LIST ==========");
+
+        for(String item : packingItems) {
+            System.out.println("✔ " + item);
+        }
+
+        System.out.println("\n========== NOTES ==========");
+
+        for(String note : notes) {
+            System.out.println("- " + note);
+        }
+
+        System.out.println("\n========== TRIP COMPLETED ==========");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("==================================");
+        System.out.println("      LOGIN TO TRAVELOOP");
+        System.out.println("==================================");
+
+        System.out.print("Enter Username: ");
+        String username = sc.nextLine();
+
+        System.out.print("Enter Password: ");
+        String password = sc.nextLine();
+
+        System.out.println("\nLogin Successful!");
+        System.out.println("Welcome " + username);
+
+        System.out.println("\n========== CREATE TRIP ==========");
+
+        System.out.print("Enter Trip Name: ");
+        String tripName = sc.nextLine();
+
+        System.out.print("Enter Start Date: ");
+        String startDate = sc.nextLine();
+
+        System.out.print("Enter End Date: ");
+        String endDate = sc.nextLine();
+
+        Trip trip = new Trip(tripName, startDate, endDate);
+
+        System.out.println("\n========== ADD CITIES ==========");
+
+        Stop stop1 = new Stop("Chennai", 2, "Taj Hotel");
+        stop1.addActivity(new Activity("Marina Beach Visit", 1000));
+        stop1.addActivity(new Activity("Food Tour", 1500));
+
+        Stop stop2 = new Stop("Goa", 3, "Beach Resort");
+        stop2.addActivity(new Activity("Beach Party", 3000));
+        stop2.addActivity(new Activity("Scuba Diving", 5000));
+
+        Stop stop3 = new Stop("Mumbai", 2, "Sea View Hotel");
+        stop3.addActivity(new Activity("Gateway Visit", 1200));
+        stop3.addActivity(new Activity("Shopping", 4000));
+
+        trip.addStop(stop1);
+        trip.addStop(stop2);
+        trip.addStop(stop3);
+
+        System.out.println("\n========== ADD BUDGET ==========");
+
+        trip.addBudget("Hotel Stay", 12000);
+        trip.addBudget("Food", 5000);
+        trip.addBudget("Travel", 7000);
+        trip.addBudget("Activities", 10000);
+
+        System.out.println("\n========== PACKING ITEMS ==========");
+
+        trip.addPackingItem("Clothes");
+        trip.addPackingItem("Passport");
+        trip.addPackingItem("Shoes");
+        trip.addPackingItem("Phone Charger");
+        trip.addPackingItem("Power Bank");
+
+        System.out.println("\n========== NOTES ==========");
+
+        trip.addNote("Hotel check-in at 2 PM");
+        trip.addNote("Carry ID proof");
+        trip.addNote("Reach airport 2 hours early");
+
+        trip.displayTrip();
+
+        sc.close();
+    }
+}
